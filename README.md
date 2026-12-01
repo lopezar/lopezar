@@ -71,14 +71,13 @@
 <summary><b>How it works</b></summary>
 
 ```mermaid
-flowchart TD
-    A["portfolio.json<br/>(synthetic projects)"] --> B["Deterministic scoring + rank<br/>variance = forecast − committed<br/>impact = risk × 0.7 + min(|variance %| ÷ 10, 3)"]
-    B --> D{{"--live and<br/>API key set?"}}
-    D -- yes --> E["LLM narrative<br/>(OpenAI-compatible, JSON mode)"]
-    D -- no --> F["Rule-based narrative<br/>(mock mode)"]
-    E --> G["Executive summary<br/>+ narrative"]
+flowchart LR
+    A["portfolio.json"] --> B["Score + rank<br/>risk × 0.7 + capped variance %"]
+    B --> D{{"--live +<br/>API key?"}}
+    D -- yes --> E["LLM narrative"]
+    D -- no --> F["Rule-based<br/>narrative"]
+    E --> G["Summary · 3 actions<br/>top-3 risks · output.json"]
     F --> G
-    G --> H["3 recommended actions<br/>top 3 risk projects<br/>output.json"]
 ```
 
 </details>
